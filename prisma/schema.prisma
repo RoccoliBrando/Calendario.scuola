@@ -1,0 +1,89 @@
+// Prisma schema – Calendario Circolari I.T.T.S. Belluzzi da Vinci
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId])
+}
+
+model Event {
+  id        String     @id @default(cuid())
+  title     String
+  num       String     @default("")
+  start     DateTime
+  end       DateTime?
+  cat       String     @default("circolare")
+  audience  String     @default("tutti")
+  link      String     @default("")
+  desc      String     @default("")
+  needsSign Boolean     @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  signatures   Signature[]
+  attachments  Attachment[]
+  @@index([start])
+  @@index([cat])
+  @@index([audience])
+}
+
+model Signature {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @default("")
+  at        DateTime @default(now())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  @@unique([eventId, email])
+  @@index([eventId])
+}
+
+model Attachment {
+  id           String   @id @default(cuid())
+  eventId      String
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  filename     String
+  originalName String
+  mimeType     String
+  size         Int
+  uploadedBy   String   @default("")
+  textContent  String   @default("")
+  createdAt    DateTime @default(now())
+  @@index([eventId])
+}
+
+model GmailConfig {
+  id                  String    @id @default("singleton")
+  email               String
+  appPasswordEnc      String
+  folder              String    @default("INBOX")
+  filterFrom          String    @default("")
+  filterSubject       String    @default("circolare")
+  syncDays            Int       @default(30)
+  lastSyncAt          DateTime?
+  lastSyncCount       Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}

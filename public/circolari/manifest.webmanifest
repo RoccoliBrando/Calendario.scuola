@@ -1,0 +1,17 @@
+{
+  "name": "Calendario Circolari – I.T.T.S. Belluzzi da Vinci",
+  "short_name": "Circolari",
+  "description": "Calendario delle circolari e degli impegni dell'I.T.T.S. Belluzzi da Vinci",
+  "lang": "it",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1f4fd8",
+  "icons": [
+    { "src": "/circolari/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/circolari/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/circolari/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
